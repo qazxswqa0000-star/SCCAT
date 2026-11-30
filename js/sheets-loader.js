@@ -12,7 +12,10 @@ window.SiteData = (function () {
     }
 
     try {
-      const response = await fetch(cfg.DATA_SOURCE_URL, {
+      const requestUrl = new URL(cfg.DATA_SOURCE_URL, window.location.href);
+      requestUrl.searchParams.set("t", Date.now().toString());
+
+      const response = await fetch(requestUrl.toString(), {
         method: "GET",
         redirect: "follow"
       });

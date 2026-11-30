@@ -5,15 +5,13 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const loader = document.getElementById("portalLoader");
   const fallback = window.SITE_CONFIG.FALLBACK_DATA;
-  const prefersReducedMotion =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const minDelay = new Promise((resolve) =>
-    setTimeout(resolve, prefersReducedMotion ? 0 : 2000)
-  );
+  const minDelay = new Promise((resolve) => setTimeout(resolve, 2000));
   let fallbackTimer;
   const timeoutFallback = new Promise((resolve) => {
-    fallbackTimer = setTimeout(() => resolve(fallback), 3500);
+    fallbackTimer = setTimeout(() => {
+      console.warn("Site data load timed out after 10 seconds; using fallback data.");
+      resolve(fallback);
+    }, 10000);
   });
   const dataFetch = Promise.race([
     Promise.resolve()
@@ -175,7 +173,7 @@ function renderGallery(items, filter) {
       <article class="gallery-card" data-index="${index}">
         <div class="gallery-thumb-wrap">
           <img
-            src="${escapeHtml(item.image_url)}"
+            src="${escapeHtml(item.image_url || "assets/logo-placeholder.svg")}"
             onerror="this.onerror=null; this.src='assets/logo-placeholder.svg';"
             alt="${escapeHtml(item.title)}"
             class="gallery-thumb"
