@@ -28,7 +28,6 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 2-Second Security Portal Preloader -->
   <div id="portalLoader" class="portal-loader" aria-hidden="true">
     <div class="loader-card">
       <div class="loader-ring">
@@ -59,7 +58,6 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#triage">তাৎক্ষণিক সহায়তা</a>
         <a href="#operations">আমাদের অভিযান</a>
         <a href="#awareness">সচেতনতা ও গাইড</a>
         <a href="#notices">জরুরি সতর্কবার্তা</a>
@@ -112,32 +110,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Quick Triage Card -->
-      <div class="triage-card" id="triage">
-        <div class="triage-header">
-          <span class="triage-kicker">তাৎক্ষণিক করণীয় গাইড</span>
-          <h2>আপনার কোন সমস্যাটি হয়েছে?</h2>
-          <p>নিচের অপশন থেকে সমস্যা নির্বাচন করলে সাথে সাথে করণীয় দেখতে পাবেন</p>
-        </div>
-
-        <div class="triage-tabs" role="tablist">
-          <button type="button" class="triage-tab active" data-issue="hack">আইডি হ্যাক</button>
-          <button type="button" class="triage-tab" data-issue="blackmail">ব্ল্যাকমেইল</button>
-          <button type="button" class="triage-tab" data-issue="fraud">বিকাশ/নগদ প্রতারণা</button>
-          <button type="button" class="triage-tab" data-issue="fake">ফেক আইডি / গুজব</button>
-        </div>
-
-        <div class="triage-result" id="triageResult">
-          <!-- Populated dynamically via app.js -->
-        </div>
-
-        <div class="triage-footer">
-          <button type="button" class="btn btn-primary full-width" id="prefillReportBtn">
-            এই সমস্যার জন্য সরাসরি টিমকে জানান
-          </button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -177,57 +149,38 @@
     </div>
   </section>
 
-  <!-- Awareness & Interactive Checklist Section -->
   <section class="section awareness-section" id="awareness">
     <div class="container">
       <div class="section-head centered">
         <span class="section-tag">ডিজিটাল সুরক্ষা নির্দেশিকা</span>
-        <h2 class="section-title">নিজেকে নিরাপদ রাখার জরুরি চেকলিস্ট</h2>
+        <h2 class="section-title">সচেতনতামূলক নথি ও নির্দেশিকা</h2>
         <p class="section-desc">
-          বর্তমান সময়ে অজানা APK ফাইল, Device Admin ও Accessibility পারমিশনের মাধ্যমে ফোনের OTP ও তথ্য চুরি হচ্ছে। নিচের বিষয়গুলো নিশ্চিত করুন:
+          আমাদের টিম কর্তৃক প্রকাশিত সাইবার নিরাপত্তা বিষয়ক গুরুত্বপূর্ণ বার্তা ও নির্দেশিকা পড়তে যেকোনো ফাইলের ওপর ক্লিক করুন:
         </p>
       </div>
 
-      <div class="awareness-grid">
-        <div class="guide-card">
-          <div class="guide-num">০১</div>
-          <h3>অজানা APK ও পারমিশন থেকে সাবধান</h3>
-          <p>হোয়াটসঅ্যাপ, মেসেঞ্জার বা টেলিগ্রামে পাঠানো অপরিচিত কোনো অ্যাপ (APK) ইনস্টল করবেন না। ফোনের সেটিংসে গিয়ে <strong>Accessibility</strong> এবং <strong>Device Admin Apps</strong>-এ সন্দেহজনক কোনো অ্যাপ চালু থাকলে তাৎক্ষণিক বন্ধ করুন।</p>
-          <label class="check-item">
-            <input type="checkbox" class="safety-check" />
-            <span>আমি আমার ফোনের Accessibility ও Device Admin চেক করেছি</span>
-          </label>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-num">০২</div>
-          <h3>টু-ফ্যাক্টর অথেনটিকেশন (2FA) চালু রাখুন</h3>
-          <p>ফেসবুক, জিমেইল এবং হোয়াটসঅ্যাপে অবশ্যই Authenticator App অথবা সিম-ভিত্তিক 2FA চালু রাখুন। কখনোই কাউকে ফোনে আসা ৬ ডিজিটের ভেরিফিকেশন কোড বা পিন বলবেন না।</p>
-          <label class="check-item">
-            <input type="checkbox" class="safety-check" />
-            <span>আমার প্রধান অ্যাকাউন্টগুলোতে 2FA চালু আছে</span>
-          </label>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-num">০৩</div>
-          <h3>ব্ল্যাকমেইলের শিকার হলে প্রমাণ সংরক্ষণ করুন</h3>
-          <p>ভয় পেয়ে টাকা পাঠাবেন না বা আইডি ডিলেট করবেন না। প্রতারকের প্রোফাইল লিংক (URL), মেসেজের স্ক্রিনশট, বিকাশ/নগদ নম্বর ও কল রেকর্ড সংরক্ষণ করে সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
-          <label class="check-item">
-            <input type="checkbox" class="safety-check" />
-            <span>প্রমাণ সংরক্ষণের নিয়ম সম্পর্কে আমি অবগত</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="safety-progress-bar">
-        <span id="safetyStatusText">সুরক্ষা প্রস্তুতি: ০/৩ সম্পন্ন হয়েছে</span>
-        <div class="progress-track">
-          <div class="progress-fill" id="safetyProgressFill" style="width: 0%;"></div>
-        </div>
-      </div>
+      <div class="guide-documents" id="guideDocuments" aria-live="polite"></div>
     </div>
   </section>
+
+  <!-- Digital guide reader -->
+  <div id="guideReaderModal" class="guide-reader-modal hidden">
+    <article class="guide-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="guideReaderTitle">
+      <button type="button" class="guide-reader-close" id="guideReaderCloseBtn" aria-label="বন্ধ করুন">&times;</button>
+      <div class="guide-reader-body">
+        <div class="guide-reader-meta">
+          <span class="guide-reader-topic" id="guideReaderTopic"></span>
+          <time id="guideReaderDate"></time>
+        </div>
+        <h2 id="guideReaderTitle"></h2>
+        <div class="guide-reader-content" id="guideReaderContent"></div>
+        <div class="guide-reader-actions">
+          <button type="button" class="guide-copy-btn" id="guideCopyBtn">বার্তা কপি করুন</button>
+          <span class="guide-copy-status" id="guideCopyStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </article>
+  </div>
 
   <!-- Team Members Section -->
   <section class="section team-section" id="team">
@@ -385,19 +338,19 @@
     </div>
   </footer>
 
-  <!-- Photo Lightbox Modal for Gallery -->
-  <div class="modal-backdrop hidden" id="photoModal">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="বন্ধ করুন">&times;</button>
-      <img src="" alt="" id="modalImage" class="modal-img" />
-      <div class="modal-body">
-        <div class="modal-meta">
-          <span class="modal-cat" id="modalCategory">অভিযান</span>
-          <span class="modal-date" id="modalDate">তারিখ</span>
-          <span class="modal-loc" id="modalLocation">স্থান</span>
+  <div id="galleryModal" class="gallery-modal hidden">
+    <div class="gallery-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+      <button type="button" class="gallery-modal-close" id="galleryModalCloseBtn" aria-label="বন্ধ করুন">&times;</button>
+      <img src="" alt="" id="galleryModalImage" class="gallery-modal-image" />
+      <div class="gallery-modal-body">
+        <div class="gallery-modal-meta">
+          <span class="gallery-modal-category" id="galleryModalCategory"></span>
+          <span id="galleryModalDate"></span>
+          <span id="galleryModalLocation"></span>
         </div>
-        <h3 id="modalTitle">শিরোনাম</h3>
-        <p id="modalDescription">বিস্তারিত বিবরণ</p>
+        <h3 id="galleryModalTitle"></h3>
+        <p id="galleryModalDescription"></p>
+        <a id="modalSourceBtn" class="gallery-source-btn hidden" target="_blank" rel="noopener">মূল সংবাদ / পোস্ট দেখুন ↗</a>
       </div>
     </div>
   </div>

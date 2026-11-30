@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // 2. Render Notices, Gallery & Team
   renderNotices(data.notices);
   renderGallery(data.gallery, "all");
+  renderGuides(data.guides);
   renderTeam(data.team);
 
   // 3. Setup Gallery Filter Buttons
@@ -44,12 +45,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       renderGallery(data.gallery, filterValue);
     });
   });
-
-  // 4. Setup Quick Triage Assistant
-  setupTriage();
-
-  // 5. Setup Safety Checklist Progress
-  setupSafetyChecklist();
 
   // 7. Mobile Navigation Toggle
   const menuToggle = document.getElementById("menuToggle");
@@ -66,13 +61,40 @@ document.addEventListener("DOMContentLoaded", async () => {
   // 8. Setup Confidential Report Form & Ticket Generator
   setupReportForm(settings);
 
-  // 9. Modal Close Handlers
-  const modal = document.getElementById("photoModal");
-  const closeModalBtn = document.getElementById("closeModalBtn");
-  if (closeModalBtn && modal) {
-    closeModalBtn.addEventListener("click", () => modal.classList.add("hidden"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.add("hidden");
+  // 9. Gallery Modal Close Handlers
+  const galleryModal = document.getElementById("galleryModal");
+  const closeGalleryModalBtn = document.getElementById("galleryModalCloseBtn");
+  const closeGalleryModal = () => {
+    if (galleryModal) galleryModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+  };
+  if (closeGalleryModalBtn && galleryModal) {
+    closeGalleryModalBtn.addEventListener("click", closeGalleryModal);
+    galleryModal.addEventListener("click", (event) => {
+      if (event.target === galleryModal) closeGalleryModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !galleryModal.classList.contains("hidden")) {
+        closeGalleryModal();
+      }
+    });
+  }
+
+  const guideReaderModal = document.getElementById("guideReaderModal");
+  const closeGuideReaderBtn = document.getElementById("guideReaderCloseBtn");
+  const closeGuideReader = () => {
+    if (guideReaderModal) guideReaderModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+  };
+  if (closeGuideReaderBtn && guideReaderModal) {
+    closeGuideReaderBtn.addEventListener("click", closeGuideReader);
+    guideReaderModal.addEventListener("click", (event) => {
+      if (event.target === guideReaderModal) closeGuideReader();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !guideReaderModal.classList.contains("hidden")) {
+        closeGuideReader();
+      }
     });
   }
 
@@ -154,7 +176,7 @@ function renderGallery(items, filter) {
   grid.innerHTML = filtered
     .map(
       (item, index) => `
-      <article class="gallery-card" data-index="${index}">
+      <article class="gallery-card" data-index="${index}" tabindex="0" role="button" aria-label="${escapeHtml(item.title || "বিস্তারিত দেখুন")}">
         <div class="gallery-thumb-wrap">
           <img
             src="${escapeHtml(item.image_url || "assets/logo-placeholder.svg")}"
@@ -167,32 +189,62 @@ function renderGallery(items, filter) {
         </div>
         <div class="gallery-body">
           <div class="gallery-meta">${escapeHtml(item.date || "")} • ${escapeHtml(item.location || "সাতক্ষীরা")}</div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.description)}</p>
+          <h3>${escapeHtml(item.title || "")}</h3>
+          <p>${escapeHtml(item.description || "")}</p>
+          <button type="button" class="gallery-details-btn">বিস্তারিত পড়ুন</button>
         </div>
       </article>
     `
     )
     .join("");
 
-  // Attach lightbox click event
+  // Open the full gallery details when a card or its details button is activated.
   grid.querySelectorAll(".gallery-card").forEach((card, idx) => {
-    card.addEventListener("click", () => openPhotoModal(filtered[idx]));
+    card.addEventListener("click", (event) => {
+      openGalleryModal(filtered[idx]);
+    });
+    card.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+        event.preventDefault();
+        openGalleryModal(filtered[idx]);
+      }
+    });
   });
 }
 
-function openPhotoModal(item) {
-  const modal = document.getElementById("photoModal");
+function getGallerySourceUrl(item) {
+  const sourceUrl =
+    String(item.source_url || "").trim() || String(item.link || "").trim();
+  if (!sourceUrl) return "";
+
+  try {
+    const url = new URL(sourceUrl, window.location.href);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function openGalleryModal(item) {
+  const modal = document.getElementById("galleryModal");
   if (!modal || !item) return;
 
-  document.getElementById("modalImage").src = item.image_url || "assets/logo-placeholder.svg";
-  document.getElementById("modalCategory").textContent = getCategoryLabel(item.category);
-  document.getElementById("modalDate").textContent = item.date || "";
-  document.getElementById("modalLocation").textContent = item.location || "সাতক্ষীরা";
-  document.getElementById("modalTitle").textContent = item.title || "";
-  document.getElementById("modalDescription").textContent = item.description || "";
+  const image = document.getElementById("galleryModalImage");
+  image.src = item.image_url || "assets/logo-placeholder.svg";
+  image.alt = item.title || "";
+  document.getElementById("galleryModalCategory").textContent = getCategoryLabel(item.category);
+  document.getElementById("galleryModalDate").textContent = item.date || "";
+  document.getElementById("galleryModalLocation").textContent = item.location || "সাতক্ষীরা";
+  document.getElementById("galleryModalTitle").textContent = item.title || "";
+  document.getElementById("galleryModalDescription").textContent = item.description || "";
+
+  const sourceBtn = document.getElementById("modalSourceBtn");
+  const sourceUrl = getGallerySourceUrl(item);
+  sourceBtn.href = sourceUrl;
+  sourceBtn.classList.toggle("hidden", !sourceUrl);
 
   modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
 }
 
 function renderTeam(members) {
@@ -219,100 +271,101 @@ function renderTeam(members) {
     .join("");
 }
 
-function setupTriage() {
-  const guides = {
-    hack: {
-      title: "আইডি হ্যাক হলে তাৎক্ষণিক করণীয়:",
-      categoryValue: "ফেসবুক / সোশ্যাল মিডিয়া আইডি হ্যাক",
-      steps: [
-        "যে ব্রাউজার বা ফোনে আইডি লগইন ছিল সেখান থেকে facebook.com/hacked ভিজিট করুন।",
-        "হ্যাকার ইমেইল বা নম্বর পরিবর্তন করলে আপনার পুরনো ইমেইলে আসা 'Secure your account' লিংকে ক্লিক করুন।",
-        "বন্ধুদের জানিয়ে দিন যেন আপনার আইডি থেকে টাকা চাইলে কেউ না দেয়।"
-      ]
-    },
-    blackmail: {
-      title: "ব্ল্যাকমেইলের শিকার হলে করণীয়:",
-      categoryValue: "ব্যক্তিগত ছবি/ভিডিও দিয়ে ব্ল্যাকমেইল",
-      steps: [
-        "ভয় পেয়ে কখনোই টাকা পাঠাবেন না—টাকা দিলে ব্ল্যাকমেইলারের দাবি আরও বাড়তে থাকে।",
-        "প্রতারকের আইডি লিংক, চ্যাটের স্ক্রিনশট ও পেমেন্ট নম্বর সংরক্ষণ করুন।",
-        "নিচের গোপন অভিযোগ ফর্ম পূরণ করুন; আমাদের টিম সম্পূর্ণ গোপনীয়তায় আইনি ও প্রযুক্তিগত সহায়তা দেবে।"
-      ]
-    },
-    fraud: {
-      title: "বিকাশ/নগদ বা অনলাইন প্রতারণায় করণীয়:",
-      categoryValue: "বিকাশ / নগদ / অনলাইন আর্থিক প্রতারণা",
-      steps: [
-        "সাথে সাথে সংশ্লিষ্ট মোবাইল ব্যাংকিং হেল্পলাইনে (১৬২৪৭ বা ১৬১৬৭) কল করে লেনদেনের অভিযোগ জানান।",
-        "প্রতারকের ফোন নম্বর, ট্রানজেকশন আইডি (TrxID) ও মেসেজের স্ক্রিনশট রাখুন।",
-        "নিকটস্থ থানায় জিডি করুন এবং আমাদের টিমকে তথ্য দিন।"
-      ]
-    },
-    fake: {
-      title: "ফেক আইডি বা মানহানিকর প্রচারণায় করণীয়:",
-      categoryValue: "ফেক আইডি ও মানহানিকর প্রচারণা",
-      steps: [
-        "ফেক আইডির প্রোফাইল লিংক (URL) কপি করে রাখুন এবং পোস্টগুলোর স্ক্রিনশট নিন।",
-        "আপনার পরিচিত ১০-১৫ জন বন্ধুকে দিয়ে ওই আইডিতে 'Pretending to be someone' রিপোর্ট করান।",
-        "লিংকসহ আমাদের টিমকে জানালে আমরা অফিশিয়ালভাবে শনাক্ত ও অপসারণে কাজ করব।"
-      ]
+function renderGuides(items) {
+  const container = document.getElementById("guideDocuments");
+  if (!container) return;
+
+  const sourceGuides = (Array.isArray(items) && items.length
+    ? items
+    : window.SiteData.getDefaultGuides()).map((item) => ({
+      ...item,
+      cover_url: item.cover_url || "assets/og-preview.jpg"
+    }));
+  const setSize = Math.max(8, sourceGuides.length);
+  const guides = Array.from(
+    { length: setSize },
+    (_, index) => sourceGuides[index % sourceGuides.length]
+  );
+
+  const renderGroup = (guideSet, isDuplicate) => `
+    <div class="guides-marquee-group" ${isDuplicate ? 'aria-hidden="true"' : ""}>
+      ${guideSet.map((item, index) => `
+        <article class="guide-file-card" data-guide-index="${index}" tabindex="${isDuplicate ? "-1" : "0"}" role="button"
+          aria-label="${escapeHtml(item.title || "নথি পড়ুন")}">
+          <div class="guide-file-cover">
+            <img src="${escapeHtml(item.cover_url)}" alt="" loading="lazy"
+              onerror="this.onerror=null; this.src='assets/og-preview.jpg';" />
+            <span class="guide-file-topic">${escapeHtml(item.topic || "সচেতনতামূলক নির্দেশিকা")}</span>
+          </div>
+          <div class="guide-file-details">
+            <time class="guide-file-date">${escapeHtml(item.date || "")}</time>
+            <span class="guide-file-title">${escapeHtml(item.title || "")}</span>
+            <span class="guide-file-action">ফাইলটি খুলুন ও পড়ুন <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+
+  container.innerHTML = `
+    <div class="guides-marquee-wrapper">
+      <div class="guides-marquee-track">
+        ${renderGroup(guides, false)}
+        ${renderGroup(guides, true)}
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll(".guide-file-card").forEach((card) => {
+    const guide = guides[Number(card.dataset.guideIndex)];
+    card.addEventListener("click", () => openGuideReader(guide));
+    card.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+        event.preventDefault();
+        openGuideReader(guide);
+      }
+    });
+  });
+}
+
+function openGuideReader(item) {
+  const modal = document.getElementById("guideReaderModal");
+  if (!modal || !item) return;
+
+  document.getElementById("guideReaderTopic").textContent = item.topic || "সচেতনতামূলক নির্দেশিকা";
+  const date = document.getElementById("guideReaderDate");
+  date.textContent = item.date || "";
+  date.dateTime = item.date || "";
+  document.getElementById("guideReaderTitle").textContent = item.title || "";
+
+  const content = document.getElementById("guideReaderContent");
+  const paragraphs = String(item.content || "").split(/\n+/).map((text) => text.trim()).filter(Boolean);
+  content.innerHTML = paragraphs.length
+    ? paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join("")
+    : "<p>এই নথির বিস্তারিত লেখা পাওয়া যায়নি।</p>";
+
+  const copyBtn = document.getElementById("guideCopyBtn");
+  const copyStatus = document.getElementById("guideCopyStatus");
+  copyStatus.textContent = "";
+  copyBtn.onclick = async () => {
+    const message = [item.topic, item.date, item.title, item.content]
+      .filter(Boolean)
+      .join("\n\n");
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      copyStatus.textContent = "এই ব্রাউজারে লেখা কপি করার সুবিধা পাওয়া যাচ্ছে না।";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(message);
+      copyStatus.textContent = "বার্তা কপি হয়েছে।";
+    } catch (error) {
+      console.error("Could not copy guide text:", error);
+      copyStatus.textContent = "বার্তা কপি করা যায়নি। আবার চেষ্টা করুন।";
     }
   };
 
-  let currentKey = "hack";
-  const resultBox = document.getElementById("triageResult");
-  const tabs = document.querySelectorAll(".triage-tab");
-  const prefillBtn = document.getElementById("prefillReportBtn");
-
-  function renderGuide(key) {
-    currentKey = key;
-    const g = guides[key];
-    if (!resultBox || !g) return;
-    resultBox.innerHTML = `
-      <h4>${g.title}</h4>
-      <ol>${g.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
-    `;
-  }
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      renderGuide(tab.getAttribute("data-issue"));
-    });
-  });
-
-  if (prefillBtn) {
-    prefillBtn.addEventListener("click", () => {
-      const catSelect = document.getElementById("issueCategory");
-      if (catSelect && guides[currentKey]) {
-        catSelect.value = guides[currentKey].categoryValue;
-      }
-      document.getElementById("report").scrollIntoView({ behavior: "smooth" });
-    });
-  }
-
-  renderGuide("hack");
-}
-
-function setupSafetyChecklist() {
-  const checks = document.querySelectorAll(".safety-check");
-  const statusText = document.getElementById("safetyStatusText");
-  const fill = document.getElementById("safetyProgressFill");
-
-  function updateProgress() {
-    const total = checks.length;
-    const checked = Array.from(checks).filter((c) => c.checked).length;
-    const pct = Math.round((checked / total) * 100);
-    if (statusText) {
-      statusText.textContent = `সুরক্ষা প্রস্তুতি: ${checked}/${total} সম্পন্ন হয়েছে (${pct}%)`;
-    }
-    if (fill) {
-      fill.style.width = `${pct}%`;
-    }
-  }
-
-  checks.forEach((chk) => chk.addEventListener("change", updateProgress));
+  modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
 }
 
 function setupReportForm(settings) {
