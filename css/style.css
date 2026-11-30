@@ -43,81 +43,6 @@ body {
   padding: 0 20px;
 }
 
-/* Top Emergency Bar */
-.top-bar {
-  background: var(--navy);
-  color: #E2E8F0;
-  font-size: 0.875rem;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.top-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.top-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10B981;
-  display: inline-block;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.copy-phone-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  padding: 3px 10px;
-  border-radius: 6px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s;
-}
-
-.copy-phone-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.copy-tag {
-  background: var(--royal);
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-family: 'Hind Siliguri', sans-serif;
-}
-
-.national-emergency {
-  color: #FCA5A5;
-  text-decoration: none;
-}
-
-.divider {
-  opacity: 0.35;
-}
-
 /* Navbar */
 .navbar {
   background: rgba(255, 255, 255, 0.96);
@@ -1167,29 +1092,6 @@ body {
    Mobile Compact & App-Like Responsive Polish (max-width: 768px)
    ========================================================================= */
 @media (max-width: 768px) {
-  /* ১. উপরের টপ-বার ১-২ লাইনে কম্প্যাক্ট করা */
-  .top-bar {
-    padding: 6px 0;
-    font-size: 0.72rem;
-  }
-  .top-bar .container {
-    flex-direction: column;
-    gap: 4px;
-    text-align: center;
-  }
-  .top-bar-right {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
-  .helpline-pill {
-    padding: 2px 8px;
-    font-size: 0.72rem;
-  }
-
   /* ২. নেভবার ও লোগো সাইজ ব্যালেন্স করা */
   .navbar {
     padding: 10px 0;

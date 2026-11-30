@@ -51,21 +51,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // 5. Setup Safety Checklist Progress
   setupSafetyChecklist();
 
-  // 6. Setup Copy Helpline Button
-  const copyPhoneBtn = document.getElementById("copyPhoneBtn");
-  const copyTag = document.getElementById("copyTag");
-  if (copyPhoneBtn) {
-    copyPhoneBtn.addEventListener("click", () => {
-      const phone = settings.helpline_phone || "+880 1700-000000";
-      navigator.clipboard.writeText(phone).then(() => {
-        copyTag.textContent = "কপি হয়েছে";
-        setTimeout(() => {
-          copyTag.textContent = "কপি";
-        }, 2000);
-      });
-    });
-  }
-
   // 7. Mobile Navigation Toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
@@ -106,7 +91,6 @@ function applySiteSettings(s) {
 
   setText("siteTitleBn", s.site_title_bn);
   setText("siteTitleEn", s.site_title_en);
-  setText("sitePhoneDisplay", s.helpline_phone);
   setText("siteEmailDisplay", s.email);
   setText("heroEyebrow", s.hero_eyebrow);
   setText("heroTitle", s.hero_title);
