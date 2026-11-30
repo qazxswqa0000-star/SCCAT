@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
       logo_url: "assets/logo.png",
       helpline_phone: "+880 1762087992",
       whatsapp_number: "8801762087992",
-      email: "satkhiracyberalert@gmail.com",
+      email: "sccat.satkhira@gmail.com",
       facebook_url: "https://www.facebook.com/sccatsatkhira",
       messenger_username: "sccatsatkhira",
       hero_eyebrow: "আপনি একা নন, আমরা আছি আপনার পাশে",
