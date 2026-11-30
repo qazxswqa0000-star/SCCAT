@@ -355,6 +355,23 @@
     </div>
   </div>
 
+  <!-- Team Member Biodata Modal -->
+  <div id="teamBioModal" class="gallery-modal hidden">
+    <div class="gallery-modal-dialog team-bio-dialog" role="dialog" aria-modal="true" aria-labelledby="teamBioName">
+      <button type="button" class="gallery-modal-close" id="teamBioCloseBtn" aria-label="বন্ধ করুন">&times;</button>
+      <div class="team-bio-header">
+        <img src="assets/logo-placeholder.svg" alt="" id="teamBioAvatar" class="team-bio-avatar" />
+        <span class="team-role" id="teamBioRole"></span>
+        <h3 id="teamBioName"></h3>
+        <div class="team-area" id="teamBioUpazila"></div>
+      </div>
+      <div class="gallery-modal-body team-bio-body">
+        <p id="teamBioText"></p>
+        <a id="teamBioFbBtn" class="gallery-source-btn hidden" target="_blank" rel="noopener">ফেসবুক প্রোফাইল দেখুন ↗</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Separate Modular JS Files -->
   <script src="js/config.js"></script>
   <script src="js/sheets-loader.js"></script>

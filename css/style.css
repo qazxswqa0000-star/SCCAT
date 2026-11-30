@@ -1527,3 +1527,78 @@ body.modal-open {
     font-size: 1.05rem;
   }
 }
+
+/* Team Card Clickable & Biodata Modal */
+.team-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.team-card:hover,
+.team-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(15, 76, 129, 0.35);
+}
+
+.team-card:focus-visible {
+  outline: 3px solid #38BDF8;
+  outline-offset: 3px;
+}
+
+.team-bio-link {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--royal);
+}
+
+.team-bio-dialog {
+  max-width: 520px !important;
+}
+
+.team-bio-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 32px 24px 24px;
+}
+
+.team-bio-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  border: 3px solid #38BDF8;
+  background: #F1F5F9;
+  display: block;
+}
+
+.team-bio-header h3 {
+  font-size: 1.35rem;
+  color: #FFFFFF;
+  margin: 4px 0;
+}
+
+.team-bio-header .team-area {
+  color: #CBD5E1;
+}
+
+.team-bio-body {
+  text-align: center;
+}
+
+.team-bio-body p {
+  text-align: left;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.team-bio-body .gallery-source-btn {
+  align-self: center;
+}

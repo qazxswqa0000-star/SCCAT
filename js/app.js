@@ -98,6 +98,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
+  const teamBioModal = document.getElementById("teamBioModal");
+  const closeTeamBioBtn = document.getElementById("teamBioCloseBtn");
+  const closeTeamBio = () => {
+    if (teamBioModal) teamBioModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+  };
+  if (closeTeamBioBtn && teamBioModal) {
+    closeTeamBioBtn.addEventListener("click", closeTeamBio);
+    teamBioModal.addEventListener("click", (event) => {
+      if (event.target === teamBioModal) closeTeamBio();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !teamBioModal.classList.contains("hidden")) {
+        closeTeamBio();
+      }
+    });
+  }
+
   if (loader) {
     loader.classList.add("hide");
     setTimeout(() => loader.remove(), 500);
@@ -247,14 +265,25 @@ function openGalleryModal(item) {
   document.body.classList.add("modal-open");
 }
 
+function getSafeExternalUrl(rawUrl) {
+  const cleanUrl = String(rawUrl || "").trim();
+  if (!cleanUrl) return "";
+  try {
+    const parsed = new URL(cleanUrl, window.location.href);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "";
+  } catch (err) {
+    return "";
+  }
+}
+
 function renderTeam(members) {
   const grid = document.getElementById("teamGrid");
   if (!grid) return;
 
   grid.innerHTML = members
     .map(
-      (m) => `
-      <div class="team-card">
+      (m, index) => `
+      <article class="team-card" data-member-index="${index}" tabindex="0" role="button" aria-label="${escapeHtml(m.name)} এর বায়োডাটা দেখুন">
         <img
           src="${escapeHtml(m.photo_url || "assets/logo-placeholder.svg")}"
           onerror="this.onerror=null; this.src='assets/logo-placeholder.svg';"
@@ -265,10 +294,50 @@ function renderTeam(members) {
         <h3>${escapeHtml(m.name)}</h3>
         <span class="team-role">${escapeHtml(m.role)}</span>
         <div class="team-area">${escapeHtml(m.upazila || "সাতক্ষীরা")}</div>
-      </div>
+        <span class="team-bio-link">বায়োডাটা দেখুন <span aria-hidden="true">→</span></span>
+      </article>
     `
     )
     .join("");
+
+  grid.querySelectorAll(".team-card").forEach((card, idx) => {
+    card.addEventListener("click", () => openTeamBioModal(members[idx]));
+    card.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+        event.preventDefault();
+        openTeamBioModal(members[idx]);
+      }
+    });
+  });
+}
+
+function openTeamBioModal(member) {
+  const modal = document.getElementById("teamBioModal");
+  if (!modal || !member) return;
+
+  const avatar = document.getElementById("teamBioAvatar");
+  avatar.src = member.photo_url || "assets/logo-placeholder.svg";
+  avatar.onerror = function () {
+    this.onerror = null;
+    this.src = "assets/logo-placeholder.svg";
+  };
+  avatar.alt = member.name || "";
+
+  document.getElementById("teamBioName").textContent = member.name || "";
+  document.getElementById("teamBioRole").textContent = member.role || "স্বেচ্ছাসেবী সদস্য";
+  document.getElementById("teamBioUpazila").textContent = member.upazila || "সাতক্ষীরা";
+
+  const defaultBio = `${member.name || "এই সদস্য"} সাতক্ষীরা সাইবার ক্রাইম এ্যালার্ট টিমের (${member.upazila || "সাতক্ষীরা"}) একজন নিবেদিতপ্রাণ ${member.role || "স্বেচ্ছাসেবী"} হিসেবে সাইবার সচেতনতা ও ভুক্তভোগীদের সহায়তায় কাজ করছেন।`;
+  document.getElementById("teamBioText").textContent =
+    String(member.bio || "").trim() || defaultBio;
+
+  const fbBtn = document.getElementById("teamBioFbBtn");
+  const fbUrl = getSafeExternalUrl(member.facebook_url || member.social_url || member.link);
+  fbBtn.href = fbUrl;
+  fbBtn.classList.toggle("hidden", !fbUrl);
+
+  modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
 }
 
 function renderGuides(items) {
