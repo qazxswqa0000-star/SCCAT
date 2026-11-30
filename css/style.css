@@ -1162,3 +1162,290 @@ body {
     width: 100%;
   }
 }
+/  }
+  .team-card img {
+    width: 58px !important;
+    height: 58px !important;
+    margin-bottom: 8px !important;
+  }
+  .team-card h3 {
+    font-size: 0.9rem !important;
+    line-height: 1.25;
+  }
+  .team-card .team-role {
+    font-size: 0.74rem !important;
+    padding: 2px 8px !important;
+  }
+  .team-card .team-upazila {
+    font-size: 0.72rem !important;
+  }
+
+  /* ৯. ফর্ম ও ফুটার কম্প্যাক্ট করা */
+  .report-box {
+    padding: 20px 14px !important;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px !important;
+    font-size: 0.88rem !important;
+  }
+  .footer {
+    padding: 32px 0 20px !important;
+  }
+}
+/* =========================================================================
+   Mobile Compact & App-Like Responsive Polish (max-width: 768px)
+   ========================================================================= */
+@media (max-width: 768px) {
+  /* ১. উপরের টপ-বার ১-২ লাইনে কম্প্যাক্ট করা */
+  .top-bar {
+    padding: 6px 0;
+    font-size: 0.72rem;
+  }
+  .top-bar .container {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .helpline-pill {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+  }
+
+  /* ২. নেভবার ও লোগো সাইজ ব্যালেন্স করা */
+  .navbar {
+    padding: 10px 0;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-bn {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .brand-en {
+    font-size: 0.62rem;
+    letter-spacing: 0.3px;
+  }
+
+  /* ৩. হিরো সেকশনের অতিরিক্ত বড় লেখা ও ফাঁকা জায়গা কমানো */
+  .hero {
+    padding: 26px 0 32px;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 1.48rem !important;
+    line-height: 1.32 !important;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 18px;
+  }
+
+  /* ৪. বাটনগুলো ছোট ও স্মার্ট করা */
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .hero-actions .btn {
+    padding: 10px 16px;
+    font-size: 0.86rem;
+    width: 100%;
+    justify-content: center;
+  }
+/* =========================================================================
+   Mobile Compact & App-Like Responsive Polish (max-width: 768px)
+   ========================================================================= */
+@media (max-width: 768px) {
+  /* ১. উপরের টপ-বার ১-২ লাইনে কম্প্যাক্ট করা */
+  .top-bar {
+    padding: 6px 0;
+    font-size: 0.72rem;
+  }
+  .top-bar .container {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .helpline-pill {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+  }
+
+  /* ২. নেভবার ও লোগো সাইজ ব্যালেন্স করা */
+  .navbar {
+    padding: 10px 0;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-bn {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .brand-en {
+    font-size: 0.62rem;
+    letter-spacing: 0.3px;
+  }
+
+  /* ৩. হিরো সেকশনের অতিরিক্ত বড় লেখা ও ফাঁকা জায়গা কমানো */
+  .hero {
+    padding: 26px 0 32px;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 1.48rem !important;
+    line-height: 1.32 !important;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 0.86rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 18px;
+  }
+
+  /* ৪. বাটনগুলো ছোট ও স্মার্ট করা */
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .hero-actions .btn {
+    padding: 10px 16px;
+    font-size: 0.86rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ৫. স্ট্যাটস (৩৫০+, ৪৫+, ৯টি, ১০০%) লম্বা না করে ২x২ গ্রিডে আনা */
+  .hero-stats,
+  #heroStats {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    padding-top: 16px;
+  }
+  .stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-item strong {
+    font-size: 1.3rem !important;
+  }
+  .stat-item span {
+    font-size: 0.74rem !important;
+  }
+
+  /* ৬. সব সেকশনের প্যাডিং ও কার্ড ছোট করা যাতে কম স্ক্রল লাগে */
+  .section {
+    padding: 36px 0 !important;
+  }
+  .section-header {
+    margin-bottom: 20px !important;
+  }
+  .section-header h2 {
+    font-size: 1.32rem !important;
+    line-height: 1.3;
+  }
+  .section-header p {
+    font-size: 0.85rem !important;
+  }
+
+  /* ৭. তাৎক্ষণিক সহায়তা ও ট্রায়াজ বক্স কম্প্যাক্ট করা */
+  .triage-card {
+    padding: 18px 14px !important;
+  }
+  .triage-options {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .triage-btn {
+    padding: 9px 8px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* ৮. গ্যালারি ও টিম কার্ড মোবাইলে কম্প্যাক্ট রাখা */
+  .gallery-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .gallery-card img {
+    height: 185px !important;
+  }
+  .gallery-body {
+    padding: 14px !important;
+  }
+  .gallery-body h3 {
+    font-size: 1rem !important;
+  }
+
+  /* টিম মেম্বার কার্ড ১ কলামের বদলে ২ কলামে রাখা যাতে স্ক্রল অর্ধেক কমে যায় */
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .team-card {
+    padding: 14px 10px !important;
+  }
+  .team-card img {
+    width: 58px !important;
+    height: 58px !important;
+    margin-bottom: 8px !important;
+  }
+  .team-card h3 {
+    font-size: 0.9rem !important;
+    line-height: 1.25;
+  }
+  .team-card .team-role {
+    font-size: 0.74rem !important;
+    padding: 2px 8px !important;
+  }
+  .team-card .team-upazila {
+    font-size: 0.72rem !important;
+  }
+
+  /* ৯. ফর্ম ও ফুটার কম্প্যাক্ট করা */
+  .report-box {
+    padding: 20px 14px !important;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px !important;
+    font-size: 0.88rem !important;
+  }
+  .footer {
+    padding: 32px 0 20px !important;
+  }
+}
+  
