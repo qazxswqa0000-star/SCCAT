@@ -1602,3 +1602,30 @@ body.modal-open {
 .team-bio-body .gallery-source-btn {
   align-self: center;
 }
+
+/* লোডিং স্ক্রিনের (#portalLoader) ফুল স্ক্রিন ব্যাকগ্রাউন্ডে লোগো ওয়াটারমার্ক */
+.portal-loader {
+  overflow: hidden;
+}
+
+.portal-loader::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("../assets/logo.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  filter: grayscale(100%) invert(1) contrast(1.4);
+  mix-blend-mode: screen;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.loader-card {
+  position: relative;
+  z-index: 1;
+}
